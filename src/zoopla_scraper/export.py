@@ -102,7 +102,7 @@ def to_table(items: Any) -> str:
             body.append(item.table_row())
     table = [tuple(header)] + [tuple(_short(str(c)) for c in r) for r in body]
     widths = [max(_width(r[i]) for r in table) for i in range(len(header))]
-    lines = ["  ".join(_pad(c, w) for c, w in zip(r, widths)).rstrip() for r in table]
+    lines = ["  ".join(_pad(c, w) for c, w in zip(r, widths, strict=True)).rstrip() for r in table]
     return "\n".join(lines) + "\n"
 
 
